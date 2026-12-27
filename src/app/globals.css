@@ -1,26 +1,308 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --ink: #172e29;
+  --muted: #60716c;
+  --line: #dfe6e2;
+  --bg: #f4f7f5;
+  --green: #06664f;
+  --pine: #094737;
+  --mint: #e4f5ec;
+  --gold: #ffbf4f;
+  --red: #af372a;
+  --sidebar-admin: #142538;
+  --sidebar-active: #117859;
+  --shadow: 0 3px 8px #18352b04;
+  --gap: 20px;
+  --pad: clamp(20px, 3vw, 48px);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-bg: var(--bg);
+  --color-green: var(--green);
+  --color-pine: var(--pine);
+  --color-mint: var(--mint);
+  --color-gold: var(--gold);
+  --color-red: var(--red);
+  --color-sidebar-admin: var(--sidebar-admin);
+  --color-sidebar-active: var(--sidebar-active);
+  --font-sans: var(--font-inter), var(--font-vazirmatn), Arial, sans-serif;
+  --font-rtl: var(--font-vazirmatn), var(--font-inter), Arial, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html {
+    color-scheme: light;
+    background-color: var(--bg);
+    color: var(--ink);
+  }
+
+  body {
+    margin: 0;
+    color: var(--ink);
+    background-color: var(--bg);
+    font-family: var(--font-inter), var(--font-vazirmatn), Arial, sans-serif;
+    font-size: 14px;
+    font-weight: 450;
+    line-height: 1.65;
+    overflow-wrap: anywhere;
+    -webkit-font-smoothing: antialiased;
+    font-variant-numeric: tabular-nums;
+  }
+
+  html[dir="rtl"] body {
+    font-family: var(--font-vazirmatn), var(--font-inter), Arial, sans-serif;
+    font-size: 15px;
+  }
+
+  h1,
+  h2,
+  h3,
+  b,
+  strong {
+    line-height: 1.55;
+    font-weight: 750;
+  }
+
+  h1 {
+    font-size: clamp(24px, 2.1vw, 32px);
+    letter-spacing: -0.03em;
+  }
+
+  h2 {
+    font-size: 19px;
+  }
+
+  h3 {
+    font-size: 16px;
+  }
+
+  bdi {
+    font-family: var(--font-inter), var(--font-vazirmatn), sans-serif;
+    display: inline-block;
+  }
+
+  button,
+  input,
+  select,
+  textarea,
+  a {
+    accent-color: var(--green);
+  }
+
+  button,
+  a {
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+
+  button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  summary:focus-visible,
+  textarea:focus-visible {
+    outline: 3px solid #d78013;
+    outline-offset: 3px;
+  }
+
+  main:focus {
+    outline: none;
+  }
+
+  input[type="tel"],
+  input[type="number"],
+  input[type="email"],
+  input[type="time"],
+  input[inputmode="numeric"] {
+    direction: ltr;
+  }
+
+  @media (max-width: 600px) {
+    input,
+    select,
+    textarea {
+      font-size: 16px !important;
+    }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Native <dialog> top-layer scroll containment & mobile bottom-sheet adaptation */
+dialog.hm-dialog {
+  border: none;
+  color: var(--ink);
+  background: #ffffff;
+  padding: 0;
+  border-radius: 22px;
+  width: min(510px, 94vw);
+  max-height: 90dvh;
+  margin: auto;
+  box-shadow: 0 25px 100px #10292335;
+}
+
+dialog.hm-dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog.hm-dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background: #091e1aca;
+  opacity: 0.76;
+  backdrop-filter: blur(3px);
+}
+
+@media (max-width: 600px) {
+  dialog.hm-dialog {
+    margin: auto auto 0;
+    border-radius: 22px 22px 0 0;
+    width: 100%;
+    max-width: 100%;
+    max-height: 92dvh;
+  }
+}
+
+/* Responsive Data Table: Desktop table <-> Mobile/narrow stacked cards */
+.hm-table-wrap {
+  container-type: inline-size;
+  overflow-x: auto;
+}
+
+.hm-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  text-align: start;
+}
+
+.hm-table th,
+.hm-table td {
+  text-align: start;
+  padding: 14px 11px;
+  border-block-end: 1px solid var(--line);
+}
+
+.hm-table th {
+  background: #f6f8f7;
+  color: #566b61;
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.hm-table td {
+  overflow-wrap: normal;
+}
+
+.hm-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.hm-table tbody tr:hover {
+  background: #fcfdfc;
+}
+
+.hm-table th:last-child,
+.hm-table td:last-child {
+  text-align: end;
+}
+
+@container (max-width: 640px) {
+  .hm-table-wrap {
+    overflow: visible;
+  }
+
+  .hm-table,
+  .hm-table tbody,
+  .hm-table tr,
+  .hm-table td {
+    display: block;
+  }
+
+  .hm-table thead {
+    display: none;
+  }
+
+  .hm-table tr {
+    padding: 10px 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .hm-table tr:last-child {
+    border-bottom: 0;
+  }
+
+  .hm-table td {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    text-align: end;
+    gap: 10px;
+    border: none;
+    padding: 6px 0;
+    overflow-wrap: anywhere;
+  }
+
+  .hm-table td::before {
+    content: attr(data-label);
+    font-size: 12px;
+    color: var(--muted);
+    text-align: start;
+    flex-shrink: 0;
+  }
+}
+
+/* Weekly sales chart grid background */
+.hm-chart-bg {
+  background: repeating-linear-gradient(
+    0deg,
+    transparent 0 43px,
+    #dde7e0 43px 44px
+  );
+}
+
+/* Print layout */
+@media print {
+  .no-print,
+  .hm-sidebar,
+  .hm-bottom-nav,
+  .hm-opsbar,
+  .hm-skip {
+    display: none !important;
+  }
+
+  .hm-workspace {
+    display: block !important;
+  }
+
+  body {
+    background: #ffffff !important;
+  }
+
+  .hm-panel {
+    break-inside: avoid;
+    box-shadow: none !important;
+  }
+
+  dialog.hm-dialog[open] {
+    position: static;
+    max-height: none;
+  }
+
+  body:has(dialog.hm-dialog[open]) .hm-app-root {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
 }

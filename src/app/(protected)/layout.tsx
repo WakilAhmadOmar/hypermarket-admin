@@ -3,6 +3,7 @@ import { io } from "next/cache";
 import { redirect } from "next/navigation";
 import { auth } from "@/auth";
 import { AdminShell } from "@/components/layout/AdminShell";
+import { ApiTokenSync } from "@/components/providers/QueryProvider";
 
 async function AuthGuard({ children }: { children: React.ReactNode }) {
   await io();
@@ -10,7 +11,12 @@ async function AuthGuard({ children }: { children: React.ReactNode }) {
   if (!session?.user) {
     redirect("/login");
   }
-  return <AdminShell>{children}</AdminShell>;
+  return (
+    <>
+      <ApiTokenSync accessToken={session.accessToken} />
+      <AdminShell>{children}</AdminShell>
+    </>
+  );
 }
 
 export default function ProtectedLayout({

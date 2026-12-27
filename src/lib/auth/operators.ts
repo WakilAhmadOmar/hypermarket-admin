@@ -1,4 +1,6 @@
-import { appConfig } from "@/environment/appConfig";
+import axios from "axios";
+import { LOGIN_ENDPOINT, MFA_VERIFY_ENDPOINT } from "@/constants/endpoints";
+import { apiClient } from "@/lib/api/axios";
 import type { AdminActor } from "@/types/next-auth";
 
 export interface AuthenticatedOperator {
@@ -91,34 +93,38 @@ function parseOperatorResponse(
 }
 
 async function postAuthJson(
-  path: string,
+  endpoint: string,
   body: Record<string, string>
 ): Promise<{
   ok: boolean;
   status: number;
   data: Record<string, unknown> | null;
 }> {
-  const url = `${appConfig.baseUrl.replace(/\/+$/, "")}${path}`;
-  const response = await fetch(url, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      Accept: "application/json",
-    },
-    body: JSON.stringify(body),
-    cache: "no-store",
-  });
-
-  const rawJson: unknown = await response.json().catch(() => null);
-  return {
-    ok: response.ok,
-    status: response.status,
-    data: asRecord(rawJson),
-  };
+  try {
+    const response = await apiClient.post<unknown>(endpoint, body);
+    return {
+      ok: true,
+      status: response.status,
+      data: asRecord(response.data),
+    };
+  } catch (error) {
+    if (axios.isAxiosError(error) && error.response) {
+      return {
+        ok: false,
+        status: error.response.status,
+        data: asRecord(error.response.data),
+      };
+    }
+    return {
+      ok: false,
+      status: 500,
+      data: null,
+    };
+  }
 }
 
 /**
- * Authenticates an operator via POST `${appConfig.baseUrl}${appConfig.api.login}`
+ * Authenticates an operator via POST `LOGIN_ENDPOINT`
  * sending `{ email, password }`. Returns `mfaRequired` when email MFA is required.
  */
 export async function authenticateOperator(
@@ -131,7 +137,7 @@ export async function authenticateOperator(
   }
 
   try {
-    const res = await postAuthJson(appConfig.api.login, {
+    const res = await postAuthJson(LOGIN_ENDPOINT, {
       email,
       password: passwordInput,
     });
@@ -163,7 +169,7 @@ export async function authenticateOperator(
 }
 
 /**
- * Completes email MFA verification via POST `${appConfig.baseUrl}${appConfig.api.mfaVerify}`
+ * Completes email MFA verification via POST `MFA_VERIFY_ENDPOINT`
  * sending `{ email, code }`.
  */
 export async function verifyOperatorMfa(
@@ -177,7 +183,7 @@ export async function verifyOperatorMfa(
   }
 
   try {
-    const res = await postAuthJson(appConfig.api.mfaVerify, {
+    const res = await postAuthJson(MFA_VERIFY_ENDPOINT, {
       email,
       code,
     });

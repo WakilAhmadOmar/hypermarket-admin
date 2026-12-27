@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Vazirmatn } from "next/font/google";
 import "./globals.css";
+import { QueryProvider } from "@/components/providers/QueryProvider";
 import { AdminProvider } from "@/lib/store/admin-store";
 
 const inter = Inter({
@@ -35,7 +36,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${inter.variable} ${vazirmatn.variable} h-full antialiased`}
     >
       <body className="min-h-full">
-        <AdminProvider>{children}</AdminProvider>
+        <QueryProvider>
+          <AdminProvider>{children}</AdminProvider>
+        </QueryProvider>
       </body>
     </html>
   );

@@ -10,7 +10,6 @@ import { formatAFN } from "@/lib/i18n/format";
 import { downloadCsv } from "@/lib/utils/csv";
 import {
   SETTLEMENT_STAGES,
-  SHOP_NAMES,
   T,
 } from "@/lib/i18n/translations";
 import { Button } from "@/components/ui/Button";
@@ -63,7 +62,9 @@ export default function SettlePage() {
     ];
     const rows = state.runs.map((r) => [
       `${r.no} · ${t(r.cadence)}`,
-      t(SHOP_NAMES[r.sellerIndex]),
+      state.sellers[r.sellerIndex]
+        ? t(state.sellers[r.sellerIndex].name)
+        : "—",
       formatAFN(r.gross, lang),
       formatAFN(r.fee, lang),
       formatAFN(r.offset, lang),
@@ -116,7 +117,9 @@ export default function SettlePage() {
           emptyMessage={t(T.noResults)}
           rows={state.runs.map((r, i) => [
             <TitleLines key="id" title={r.no} sub={t(r.cadence)} />,
-            t(SHOP_NAMES[r.sellerIndex]),
+            state.sellers[r.sellerIndex]
+              ? t(state.sellers[r.sellerIndex].name)
+              : "—",
             <bdi key="g" dir="ltr">
               {formatAFN(r.gross, lang)}
             </bdi>,
@@ -184,11 +187,15 @@ export default function SettlePage() {
         >
           <Field label={t(T.seller)}>
             <SelectInput name="j" defaultValue="0">
-              {SHOP_NAMES.map((s, i) => (
-                <option key={i} value={i}>
-                  {t(s)}
-                </option>
-              ))}
+              {state.sellers.length > 0 ? (
+                state.sellers.map((s, i) => (
+                  <option key={s.id} value={i}>
+                    {t(s.name)}
+                  </option>
+                ))
+              ) : (
+                <option value="0">—</option>
+              )}
             </SelectInput>
           </Field>
           <Field label={t(T.settlementCycle)}>
@@ -230,7 +237,11 @@ export default function SettlePage() {
           <>
             <KeyValuePair
               label={t(T.seller)}
-              value={t(SHOP_NAMES[selectedRun.sellerIndex])}
+              value={
+                state.sellers[selectedRun.sellerIndex]
+                  ? t(state.sellers[selectedRun.sellerIndex].name)
+                  : "—"
+              }
             />
             <KeyValuePair
               label={t(T.payment)}

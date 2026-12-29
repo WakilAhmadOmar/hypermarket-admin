@@ -17,6 +17,7 @@ import {
   TwoColumnGrid,
 } from "@/components/ui/Panel";
 import {
+  EmptyState,
   KeyValuePair,
   NoteBanner,
   StatusTag,
@@ -44,7 +45,18 @@ export default function SlaPage() {
   const [error, setError] = useState<string | null>(null);
 
   const sellerIndex = Math.min(state.selectedSeller, state.sellers.length - 1);
-  const seller = state.sellers[sellerIndex];
+  const seller = sellerIndex >= 0 ? state.sellers[sellerIndex] : undefined;
+
+  if (!seller) {
+    return (
+      <div>
+        <PageHeader title={t(T.sla)} />
+        <Panel>
+          <EmptyState message={t(T.noResults)} />
+        </Panel>
+      </div>
+    );
+  }
 
   return (
     <div>

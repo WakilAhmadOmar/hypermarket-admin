@@ -3,7 +3,6 @@
 import React, { useState } from "react";
 import { useAdmin } from "@/lib/store/admin-store";
 import { formatNum } from "@/lib/i18n/format";
-import { GOOD_TITLES } from "@/lib/data/seed";
 import { FLEET_NAMES, T } from "@/lib/i18n/translations";
 import { Button } from "@/components/ui/Button";
 import { Modal } from "@/components/ui/Modal";
@@ -106,8 +105,8 @@ export default function ReturnsPage() {
                 </bdi>
               }
             />
-            <KeyValuePair label={t(T.product)} value={t(GOOD_TITLES[1])} />
-            <KeyValuePair label={t(T.qty)} value={formatNum(1, lang)} />
+            <KeyValuePair label={t(T.product)} value="—" />
+            <KeyValuePair label={t(T.qty)} value={formatNum(0, lang)} />
             {claimIdx === 2 ? (
               <KeyValuePair
                 label={t("مسئول|مسؤول|Liability")}

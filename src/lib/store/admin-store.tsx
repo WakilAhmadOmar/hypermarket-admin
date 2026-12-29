@@ -28,7 +28,7 @@ import {
   TEAM_FLEET_TYPES,
 } from "../i18n/translations";
 
-const STORAGE_KEY = "hyperme_admin_state_v1";
+const STORAGE_KEY = "hyperme_admin_state_v2";
 const LANG_COOKIE = "hyperme_lang";
 
 const SERVER_SNAPSHOT: AdminState = createInitialAdminState();

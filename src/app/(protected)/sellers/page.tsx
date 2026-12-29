@@ -5,12 +5,13 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { useAdmin } from "@/lib/store/admin-store";
 import { DEMO_TODAY } from "@/lib/data/seed";
-import { APPLICANT_NAME, T } from "@/lib/i18n/translations";
+import { T } from "@/lib/i18n/translations";
 import { Button } from "@/components/ui/Button";
 import { Modal } from "@/components/ui/Modal";
 import { PageHeader, Panel, TitleLines } from "@/components/ui/Panel";
 import { ResponsiveTable } from "@/components/ui/ResponsiveTable";
 import {
+  EmptyState,
   KeyValuePair,
   NoteBanner,
   StatusTag,
@@ -37,31 +38,7 @@ export default function SellersPage() {
       <PageHeader title={t(T.sellers)} />
 
       <Panel title={t(T.sellerApp)}>
-        <div className="flex flex-wrap items-center justify-between gap-2.5">
-          <TitleLines title={t(APPLICANT_NAME)} sub="HR-2661 · Herat" />
-          <div className="flex flex-wrap items-center gap-2">
-            <StatusTag
-              tone={
-                state.applicationState === T.passed
-                  ? "green"
-                  : state.applicationState === T.reject
-                  ? "red"
-                  : "amber"
-              }
-            >
-              {t(state.applicationState)}
-            </StatusTag>
-            <Button
-              variant="primary"
-              onClick={() => {
-                setError(null);
-                setOpen(true);
-              }}
-            >
-              {t(T.review)}
-            </Button>
-          </div>
-        </div>
+        <EmptyState message={t(T.noResults)} />
       </Panel>
 
       <div className="my-[18px]">
@@ -109,18 +86,8 @@ export default function SellersPage() {
         closeLabel={t(T.back)}
         onClose={() => setOpen(false)}
       >
-        <TitleLines title={t(APPLICANT_NAME)} sub="HR-2661 · TIN 9300231" />
-        <KeyValuePair label={t(T.address)} value={t(T.addressHerat)} />
-        <KeyValuePair
-          label={t("مدیر|مدیر|Executive")}
-          value="سعید نوری"
-        />
-        <KeyValuePair
-          label={t("مالک|مالک|Owner")}
-          value="حمید صادقی · 60%"
-        />
-        <KeyValuePair label={t(T.payees)} value="احمد صمدی" />
-        <KeyValuePair label={t(T.evidence)} value="LIC-17 · TIN-31 · ID-81" />
+        <TitleLines title={t(T.sellerApp)} />
+        <KeyValuePair label={t(T.address)} value="—" />
 
         {hasComplianceFlag ? (
           <>

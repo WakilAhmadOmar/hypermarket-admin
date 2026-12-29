@@ -19,7 +19,7 @@ import {
 import { useAdmin } from "@/lib/store/admin-store";
 import { formatAFN, formatNum } from "@/lib/i18n/format";
 import { REPORT_CHART_VALUES } from "@/lib/data/seed";
-import { CHART_DAYS, SHOP_NAMES, T } from "@/lib/i18n/translations";
+import { CHART_DAYS, T } from "@/lib/i18n/translations";
 import { Button } from "@/components/ui/Button";
 import {
   PageHeader,
@@ -39,10 +39,7 @@ export default function OverviewPage() {
   const router = useRouter();
   const { lang, t, state, togglePeriod, selectSeller } = useAdmin();
 
-  const nums =
-    state.period === 1
-      ? [538000, 193, 281, 25824, 12600]
-      : [3305000, 1148, 1692, 158640, 81300];
+  const nums = [0, 0, 0, 0, 0];
 
   const periodLabel = state.period === 1 ? t(T.today) : t(T.last7Days);
   const pendingApprovals = state.approvals.filter((x) => !x.done).length;
@@ -55,13 +52,13 @@ export default function OverviewPage() {
     formatted: formatNum(val, lang),
   }));
 
-  const storeActivityRows = SHOP_NAMES.map((name, i) => [
-    t(name),
-    formatNum([6, 4, 0][i], lang),
-    formatNum([9, 3, 1][i], lang),
-    formatNum([41, 33, 27][i], lang),
+  const storeActivityRows = state.sellers.map((s, i) => [
+    t(s.name),
+    formatNum(0, lang),
+    formatNum(0, lang),
+    formatNum(0, lang),
     <Button
-      key={i}
+      key={s.id}
       variant="link"
       onClick={() => {
         selectSeller(i);
@@ -72,13 +69,13 @@ export default function OverviewPage() {
     </Button>,
   ]);
 
-  const vaultShortfall = 600000 - state.funds;
+  const minFloat = 0;
+  const vaultShortfall = Math.max(0, minFloat - state.funds);
 
   return (
     <div>
       <PageHeader
         title={t(T.marketplaceOverview)}
-        subtitle={t(T.dateText)}
         action={
           <Button onClick={togglePeriod}>
             <CalendarDays size={18} />
@@ -110,7 +107,7 @@ export default function OverviewPage() {
           icon={<Percent size={21} />}
           title={t(T.commission)}
           value={<bdi dir="ltr">{formatAFN(nums[3], lang)}</bdi>}
-          sub={`4.8% · ${t(T.sellers)}`}
+          sub={`0% · ${t(T.sellers)}`}
           tone="purple"
           sparkIndex={2}
           onClick={() => router.push("/sla")}
@@ -187,7 +184,7 @@ export default function OverviewPage() {
                     title: t(T.bankFeed),
                     sub: state.ticketResolved
                       ? t(T.reviewed)
-                      : `${formatAFN(150, lang)} · COD`,
+                      : formatAFN(0, lang),
                     href: "/bank",
                   },
                   {
@@ -233,7 +230,7 @@ export default function OverviewPage() {
               </div>
               <KeyValuePair
                 label={t(T.minFloat)}
-                value={<bdi dir="ltr">{formatAFN(600000, lang)}</bdi>}
+                value={<bdi dir="ltr">{formatAFN(minFloat, lang)}</bdi>}
               />
               <div className="mt-2">
                 <NoteBanner tone={vaultShortfall > 0 ? "amber" : "green"}>

@@ -83,6 +83,8 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
       return token;
     },
     session({ session, token }) {
+      session.accessToken =
+        typeof token.accessToken === "string" ? token.accessToken : undefined;
       if (session.user) {
         session.user.id = typeof token.id === "string" ? token.id : "";
         session.user.actor = (token.actor as AdminActor) ?? "ADM-01";

@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/Button";
 import { Modal } from "@/components/ui/Modal";
 import { PageHeader, Panel } from "@/components/ui/Panel";
 import {
+  EmptyState,
   KeyValuePair,
   NoteBanner,
   StatusTag,
@@ -48,7 +49,8 @@ export default function ApprovalsPage() {
       </NoteBanner>
 
       <div className="my-[18px] flex flex-col gap-4">
-        {state.approvals.map((item, idx) => {
+        {state.approvals.length > 0 ? (
+          state.approvals.map((item, idx) => {
           const isSelf = item.by === state.actor;
           const statusTone =
             item.done === T.reject
@@ -105,7 +107,12 @@ export default function ApprovalsPage() {
               )}
             </Panel>
           );
-        })}
+          })
+        ) : (
+          <Panel>
+            <EmptyState message={t(T.noResults)} />
+          </Panel>
+        )}
       </div>
 
       <Modal

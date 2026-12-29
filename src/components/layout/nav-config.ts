@@ -4,6 +4,7 @@ import {
   Banknote,
   Bike,
   BookOpen,
+  Building2,
   ChartNoAxesCombined,
   Flag,
   History,
@@ -84,6 +85,13 @@ export const NAV_ITEMS: NavItemConfig[] = [
     href: "/compliance",
     label: T.compliance,
     icon: ShieldAlert,
+  },
+  {
+    key: "businessUsers",
+    href: "/business-users",
+    label: T.businessUsers,
+    icon: Building2,
+    group: T.usersSection,
   },
   {
     key: "gates",

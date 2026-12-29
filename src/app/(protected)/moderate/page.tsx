@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import { Plus } from "lucide-react";
 import { useAdmin } from "@/lib/store/admin-store";
-import { SHOP_NAMES, T } from "@/lib/i18n/translations";
+import { T } from "@/lib/i18n/translations";
 import { Button } from "@/components/ui/Button";
 import { Modal } from "@/components/ui/Modal";
 import {
@@ -13,7 +13,7 @@ import {
   SplitLayout,
   TitleLines,
 } from "@/components/ui/Panel";
-import { StatusTag } from "@/components/ui/StatusTag";
+import { EmptyState, StatusTag } from "@/components/ui/StatusTag";
 import {
   CheckboxField,
   Field,
@@ -39,28 +39,36 @@ export default function ModeratePage() {
       <SplitLayout
         left={
           <Panel title={t(T.moderate)}>
-            {state.mods.map((item, idx) => (
-              <ListItemRow
-                key={idx}
-                left={
-                  <TitleLines
-                    title={t(item.name)}
-                    sub={t(SHOP_NAMES[item.sellerIndex])}
-                  />
-                }
-                right={
-                  item.done ? (
-                    <StatusTag tone={item.done === T.reject ? "red" : "green"}>
-                      {t(item.done)}
-                    </StatusTag>
-                  ) : (
-                    <Button onClick={() => setModIndex(idx)}>
-                      {t(T.review)}
-                    </Button>
-                  )
-                }
-              />
-            ))}
+            {state.mods.length > 0 ? (
+              state.mods.map((item, idx) => (
+                <ListItemRow
+                  key={idx}
+                  left={
+                    <TitleLines
+                      title={t(item.name)}
+                      sub={
+                        state.sellers[item.sellerIndex]
+                          ? t(state.sellers[item.sellerIndex].name)
+                          : "—"
+                      }
+                    />
+                  }
+                  right={
+                    item.done ? (
+                      <StatusTag tone={item.done === T.reject ? "red" : "green"}>
+                        {t(item.done)}
+                      </StatusTag>
+                    ) : (
+                      <Button onClick={() => setModIndex(idx)}>
+                        {t(T.review)}
+                      </Button>
+                    )
+                  }
+                />
+              ))
+            ) : (
+              <EmptyState message={t(T.noResults)} />
+            )}
           </Panel>
         }
         right={
@@ -77,17 +85,21 @@ export default function ModeratePage() {
               </Button>
             }
           >
-            {state.cats.map((cat, idx) => (
-              <ListItemRow
-                key={idx}
-                left={<TitleLines title={t(cat)} />}
-                right={
-                  <Button variant="link" onClick={() => setCatTarget(idx)}>
-                    {t(T.edit)}
-                  </Button>
-                }
-              />
-            ))}
+            {state.cats.length > 0 ? (
+              state.cats.map((cat, idx) => (
+                <ListItemRow
+                  key={idx}
+                  left={<TitleLines title={t(cat)} />}
+                  right={
+                    <Button variant="link" onClick={() => setCatTarget(idx)}>
+                      {t(T.edit)}
+                    </Button>
+                  }
+                />
+              ))
+            ) : (
+              <EmptyState message={t(T.noResults)} />
+            )}
           </Panel>
         }
       />
@@ -102,7 +114,11 @@ export default function ModeratePage() {
           <>
             <TitleLines
               title={t(selectedMod.name)}
-              sub={t(SHOP_NAMES[selectedMod.sellerIndex])}
+              sub={
+                state.sellers[selectedMod.sellerIndex]
+                  ? t(state.sellers[selectedMod.sellerIndex].name)
+                  : "—"
+              }
             />
             <form
               className="flex flex-col gap-3"

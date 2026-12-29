@@ -11,10 +11,17 @@ async function AuthGuard({ children }: { children: React.ReactNode }) {
   if (!session?.user) {
     redirect("/login");
   }
+  const sessionUser = {
+    id: session.user.id,
+    name: session.user.name ?? null,
+    email: session.user.email ?? null,
+    role: session.user.role,
+    actor: session.user.actor,
+  };
   return (
     <>
       <ApiTokenSync accessToken={session.accessToken} />
-      <AdminShell>{children}</AdminShell>
+      <AdminShell sessionUser={sessionUser}>{children}</AdminShell>
     </>
   );
 }

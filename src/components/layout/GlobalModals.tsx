@@ -6,9 +6,7 @@ import {
   Bell,
   Check,
   LogOut,
-  RotateCcw,
   ShieldCheck,
-  Users,
 } from "lucide-react";
 import { useAdmin } from "@/lib/store/admin-store";
 import { logoutAction } from "@/lib/auth/actions";
@@ -27,10 +25,16 @@ import {
   EmptyState,
   KeyValuePair,
   NoteBanner,
+  StatusTag,
 } from "../ui/StatusTag";
 import { TitleLines } from "../ui/Panel";
+import { getUserDisplay, type SessionUserInfo } from "./AdminShell";
 
-export function GlobalModals() {
+export function GlobalModals({
+  sessionUser,
+}: {
+  sessionUser?: SessionUserInfo | null;
+}) {
   const {
     lang,
     setLang,
@@ -42,11 +46,11 @@ export function GlobalModals() {
     switchOperator,
     savePrefs,
     showToast,
-    resetDemo,
   } = useAdmin();
   const router = useRouter();
   const [resetStep, setResetStep] = useState<1 | 2>(1);
   const [error, setError] = useState<string | null>(null);
+  const { displayName, displaySub, email, role } = getUserDisplay(sessionUser);
 
   const handleSignOut = async () => {
     setGlobalModal(null);
@@ -147,13 +151,14 @@ export function GlobalModals() {
         closeLabel={t(T.back)}
         onClose={close}
       >
-        <TitleLines title={state.actor} sub={`${t(T.sample)} · MFA`} />
-        <Button
-          onClick={() => setGlobalModal({ type: "switchActor" })}
-        >
-          <Users size={18} />
-          {t(T.switchOperator)}
-        </Button>
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <TitleLines title={displayName} sub={displaySub || t(T.sessionVerified)} />
+          <StatusTag tone="green">{t(T.active)}</StatusTag>
+        </div>
+        {email ? <KeyValuePair label={t(T.email)} value={email} /> : null}
+        {role ? (
+          <KeyValuePair label={t("نقش|رول|Role")} value={role} />
+        ) : null}
         <Button onClick={() => setGlobalModal({ type: "prefs" })}>
           <Bell size={18} />
           {t(T.notifications)}
@@ -161,16 +166,6 @@ export function GlobalModals() {
         <Button onClick={() => setGlobalModal({ type: "security" })}>
           <ShieldCheck size={18} />
           {t(T.security)}
-        </Button>
-        <Button
-          variant="soft"
-          onClick={() => {
-            resetDemo();
-            close();
-          }}
-        >
-          <RotateCcw size={18} />
-          {t(T.resetDemo)}
         </Button>
         <Button variant="danger" onClick={() => void handleSignOut()}>
           <LogOut size={18} />

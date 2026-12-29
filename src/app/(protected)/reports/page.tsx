@@ -6,7 +6,7 @@ import { Download } from "lucide-react";
 import { useAdmin } from "@/lib/store/admin-store";
 import { formatAFN, formatUSDFromCents } from "@/lib/i18n/format";
 import { downloadCsv } from "@/lib/utils/csv";
-import { SHOP_NAMES, T } from "@/lib/i18n/translations";
+import { T } from "@/lib/i18n/translations";
 import { Button } from "@/components/ui/Button";
 import { Modal } from "@/components/ui/Modal";
 import {
@@ -100,31 +100,31 @@ export default function ReportsPage() {
           <Panel title={t(T.finance)}>
             <KeyValuePair
               label={t(T.grossSales)}
-              value={<bdi dir="ltr">{formatAFN(3305000, lang)}</bdi>}
+              value={<bdi dir="ltr">{formatAFN(0, lang)}</bdi>}
             />
             <KeyValuePair
               label={t(T.commission)}
-              value={<bdi dir="ltr">{formatAFN(158640, lang)}</bdi>}
+              value={<bdi dir="ltr">{formatAFN(0, lang)}</bdi>}
             />
             <KeyValuePair
               label={t(T.deliverySubsidy)}
-              value={<bdi dir="ltr">{formatAFN(81300, lang)}</bdi>}
+              value={<bdi dir="ltr">{formatAFN(0, lang)}</bdi>}
             />
             <KeyValuePair
               label={t("تخفیف|تخفیف|Promos")}
-              value={<bdi dir="ltr">{formatAFN(15150, lang)}</bdi>}
+              value={<bdi dir="ltr">{formatAFN(0, lang)}</bdi>}
             />
             <KeyValuePair
               label="FX"
-              value={<bdi dir="ltr">{formatAFN(14920, lang)}</bdi>}
+              value={<bdi dir="ltr">{formatAFN(0, lang)}</bdi>}
             />
             <KeyValuePair
               label={t(T.creditLiabilities)}
-              value={<bdi dir="ltr">{formatUSDFromCents(481240)}</bdi>}
+              value={<bdi dir="ltr">{formatUSDFromCents(0)}</bdi>}
             />
             <KeyValuePair
               label={t(T.refund)}
-              value={<bdi dir="ltr">{formatAFN(18250, lang)}</bdi>}
+              value={<bdi dir="ltr">{formatAFN(0, lang)}</bdi>}
             />
             <div className="mt-2">
               <Link
@@ -165,11 +165,8 @@ export default function ReportsPage() {
                 </bdi>
               }
             />
-            <KeyValuePair
-              label="FX · Snapshot"
-              value={<bdi dir="ltr">64.72 → 64 − 0.50 = 63.50</bdi>}
-            />
-            <KeyValuePair label={t(T.seller)} value={t(SHOP_NAMES[0])} />
+            <KeyValuePair label="FX · Snapshot" value="0" />
+            <KeyValuePair label={t(T.seller)} value="—" />
             {selectedOrder.status !== T.delivered &&
             selectedOrder.status !== T.canceled ? (
               <Button

@@ -19,6 +19,7 @@ import { T } from "@/lib/i18n/translations";
 import { Button } from "../ui/Button";
 import { TitleLines } from "../ui/Panel";
 import { StatusTag } from "../ui/StatusTag";
+import type { AdminActor } from "@/types/next-auth";
 import { BrandLogo } from "./BrandLogo";
 import { GlobalModals } from "./GlobalModals";
 import {
@@ -27,14 +28,46 @@ import {
   NAV_ITEMS,
 } from "./nav-config";
 
-export function AdminShell({ children }: { children: React.ReactNode }) {
+export interface SessionUserInfo {
+  id: string;
+  name?: string | null;
+  email?: string | null;
+  role: string;
+  actor: AdminActor;
+}
+
+export function getUserDisplay(sessionUser?: SessionUserInfo | null) {
+  const name = sessionUser?.name?.trim() || "";
+  const email = sessionUser?.email?.trim() || "";
+  const role = sessionUser?.role?.trim() || "";
+  const displayName = name || email || role;
+  const subParts = [
+    email && email !== displayName ? email : "",
+    role,
+  ].filter(Boolean);
+  const displaySub = subParts.join(" · ");
+  const words = displayName.split(/\s+/).filter(Boolean);
+  const initials =
+    words.length >= 2
+      ? `${words[0][0]}${words[1][0]}`.toUpperCase()
+      : displayName.slice(0, 2).toUpperCase() || "U";
+  return { displayName, displaySub, initials, email, role };
+}
+
+export function AdminShell({
+  children,
+  sessionUser,
+}: {
+  children: React.ReactNode;
+  sessionUser?: SessionUserInfo | null;
+}) {
   const pathname = usePathname();
   const { lang, t, state, setGlobalModal } = useAdmin();
 
   const routeKey = getRouteKeyFromPath(pathname);
 
   const badgeCounts: Record<string, number> = {
-    sellers: state.applicationState === T.underReview ? 1 : 0,
+    sellers: 0,
     approvals: state.approvals.filter((x) => !x.done).length,
     compliance: state.checks.filter((x) => x.flag).length,
   };
@@ -43,12 +76,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
     (k) => NAV_ITEMS.find((n) => n.key === k)!
   );
 
-  const operatorName =
-    state.actor === "ADM-01"
-      ? "نرگس امیری|نرګس امیري|Narges Amiri"
-      : "مهدی رضایی|مهدي رضایي|Mahdi Rezai";
-
-  const operatorInitials = state.actor === "ADM-01" ? "ن ا" : "م ر";
+  const { displayName, displaySub, initials } = getUserDisplay(sessionUser);
 
   return (
     <div className="hm-app-root">
@@ -153,22 +181,34 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
                 onClick={() => setGlobalModal({ type: "alerts" })}
               >
                 <Bell size={19} />
-                <span
-                  aria-hidden="true"
-                  className="absolute end-[10px] top-[9px] h-[7px] w-[7px] rounded-full border-2 border-white bg-[#df573a]"
-                />
+                {state.alerts.length > 0 ? (
+                  <span
+                    aria-hidden="true"
+                    className="absolute end-[10px] top-[9px] h-[7px] w-[7px] rounded-full border-2 border-white bg-[#df573a]"
+                  />
+                ) : null}
               </Button>
 
               <button
                 type="button"
                 onClick={() => setGlobalModal({ type: "account" })}
-                className="hidden md:flex items-center gap-3 border-s border-line ps-5 text-start text-[14px] hover:opacity-85"
+                className="flex items-center gap-2.5 md:gap-3 md:border-s md:border-line md:ps-5 text-start text-[14px] hover:opacity-85"
               >
-                <span className="grid h-[42px] w-[42px] shrink-0 place-items-center rounded-full bg-[#ffedd2] font-[750] text-[#854c10]">
-                  {operatorInitials}
+                <span className="relative grid h-9 w-9 md:h-[42px] md:w-[42px] shrink-0 place-items-center rounded-full bg-[#ffedd2] font-[750] text-[#854c10]">
+                  {initials}
+                  <span
+                    aria-hidden="true"
+                    className="absolute bottom-0 end-0 h-2.5 w-2.5 rounded-full border-2 border-white bg-green"
+                  />
                 </span>
-                <TitleLines title={t(operatorName)} sub={state.actor} />
-                <ChevronDown size={15} />
+                <div className="hidden sm:block min-w-0">
+                  <TitleLines
+                    title={displayName}
+                    sub={displaySub || t(T.active)}
+                  />
+                </div>
+                <StatusTag tone="green">{t(T.active)}</StatusTag>
+                <ChevronDown size={15} className="hidden md:inline-block" />
               </button>
             </div>
           </header>
@@ -182,7 +222,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
 
             <footer className="no-print pt-[30px] text-center text-[12px] text-[#68776f]">
               <div>
-                {t(T.sample)} · {t(T.sampleData)} · Asia/Kabul
+                {t(T.brandName)} · Asia/Kabul
               </div>
               <Button
                 variant="link"
@@ -235,7 +275,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
         </Link>
       </nav>
 
-      <GlobalModals />
+      <GlobalModals sessionUser={sessionUser} />
     </div>
   );
 }

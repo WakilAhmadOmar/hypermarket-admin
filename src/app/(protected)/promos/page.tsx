@@ -16,7 +16,7 @@ import {
   TitleLines,
 } from "@/components/ui/Panel";
 import { ResponsiveTable } from "@/components/ui/ResponsiveTable";
-import { StatusTag } from "@/components/ui/StatusTag";
+import { EmptyState, StatusTag } from "@/components/ui/StatusTag";
 import {
   Field,
   FormError,
@@ -75,17 +75,21 @@ export default function PromosPage() {
         }
         right={
           <Panel title={t(T.pages)}>
-            {state.cmsPages.map((p, idx) => (
-              <ListItemRow
-                key={idx}
-                left={<TitleLines title={t(p)} />}
-                right={
-                  <Button variant="link" onClick={() => setPageIdx(idx)}>
-                    {t(T.edit)}
-                  </Button>
-                }
-              />
-            ))}
+            {state.cmsPages.length > 0 ? (
+              state.cmsPages.map((p, idx) => (
+                <ListItemRow
+                  key={idx}
+                  left={<TitleLines title={t(p)} />}
+                  right={
+                    <Button variant="link" onClick={() => setPageIdx(idx)}>
+                      {t(T.edit)}
+                    </Button>
+                  }
+                />
+              ))
+            ) : (
+              <EmptyState message={t(T.noResults)} />
+            )}
           </Panel>
         }
       />

@@ -63,7 +63,7 @@ export default function ShippingPage() {
       />
       <KeyValuePair
         label={t(T.effectiveDate)}
-        value={<bdi dir="ltr">{r.date}</bdi>}
+        value={<bdi dir="ltr">{r.date || "—"}</bdi>}
       />
       <div className="mt-2">
         <StatusTag tone={r.on ? "green" : "gray"}>
@@ -118,7 +118,7 @@ export default function ShippingPage() {
                   name="amount"
                   type="number"
                   defaultValue={rule.amount}
-                  min={0.01}
+                  min={0}
                   max={999999}
                   step={0.01}
                   required

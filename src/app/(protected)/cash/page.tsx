@@ -4,7 +4,7 @@ import React, { useState } from "react";
 import { Printer } from "lucide-react";
 import { useAdmin } from "@/lib/store/admin-store";
 import { formatAFN } from "@/lib/i18n/format";
-import { SHOP_NAMES, T } from "@/lib/i18n/translations";
+import { T } from "@/lib/i18n/translations";
 import { Button } from "@/components/ui/Button";
 import {
   PageHeader,
@@ -30,7 +30,6 @@ export default function CashPage() {
     <div>
       <PageHeader
         title={t(T.cashOut)}
-        subtitle="STL-48 · R-000781"
         action={
           <Button onClick={() => window.print()}>
             <Printer size={18} />
@@ -41,16 +40,13 @@ export default function CashPage() {
 
       <SplitLayout
         left={
-          <Panel title="R-000781">
-            <KeyValuePair label={t(T.seller)} value={t(SHOP_NAMES[0])} />
+          <Panel title={t(T.cashOut)}>
+            <KeyValuePair label={t(T.seller)} value="—" />
             <KeyValuePair
               label={t(T.netPayable)}
-              value={<bdi dir="ltr">{formatAFN(294630, lang)}</bdi>}
+              value={<bdi dir="ltr">{formatAFN(0, lang)}</bdi>}
             />
-            <KeyValuePair
-              label={t(T.approvals)}
-              value="ADM-02 ✓ · ADM-01 ✓"
-            />
+            <KeyValuePair label={t(T.approvals)} value="—" />
 
             {state.cashHanded ? (
               <div className="mt-3">
@@ -72,15 +68,11 @@ export default function CashPage() {
               >
                 <Field label={t(T.payees)}>
                   <SelectInput name="person" defaultValue="0">
-                    <option value="0">احمد صمدی · ID-4012</option>
+                    <option value="0">—</option>
                   </SelectInput>
                 </Field>
                 <Field label={t("مسئول دوم|دوهم مسؤول|Second custodian")}>
-                  <TextInput
-                    name="second"
-                    defaultValue="CASH-09"
-                    required
-                  />
+                  <TextInput name="second" required />
                 </Field>
                 <CheckboxField
                   name="both"
@@ -89,19 +81,16 @@ export default function CashPage() {
                     "حضور هر دو مسئول و بررسی تذکره|د دواړو تایید|Two custodians present, ID verified"
                   )}
                 />
-                <Field label="OTP · 482016">
+                <Field label={t(T.mfa)}>
                   <TextInput
                     name="code"
                     type="text"
                     inputMode="numeric"
-                    pattern="482016"
                     required
                   />
                 </Field>
                 <FileField
-                  label={t(
-                    "رسید امضاشده R-000781|لاسلیک شوی رسید|Signed receipt R-000781"
-                  )}
+                  label={t("رسید امضاشده|لاسلیک شوی رسید|Signed receipt")}
                 />
                 <OtpField label={t(T.mfa)} demoHint={t(T.demoCode)} />
                 <FormError message={error} />
@@ -117,11 +106,11 @@ export default function CashPage() {
             <Panel title={t("سقف پرداخت|د تادیې حد|Payout ceilings")}>
               <KeyValuePair
                 label={t("تراکنش|راکړه ورکړه|Per payout")}
-                value={<bdi dir="ltr">{formatAFN(300000, lang)}</bdi>}
+                value={<bdi dir="ltr">{formatAFN(0, lang)}</bdi>}
               />
               <KeyValuePair
                 label={t(T.daily)}
-                value={<bdi dir="ltr">{formatAFN(500000, lang)}</bdi>}
+                value={<bdi dir="ltr">{formatAFN(0, lang)}</bdi>}
               />
               <KeyValuePair
                 label="LG-6"

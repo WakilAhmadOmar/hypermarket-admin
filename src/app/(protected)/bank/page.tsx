@@ -15,6 +15,7 @@ import {
 } from "@/components/ui/Panel";
 import { ResponsiveTable } from "@/components/ui/ResponsiveTable";
 import {
+  EmptyState,
   KeyValuePair,
   NoteBanner,
   StatusTag,
@@ -123,41 +124,19 @@ export default function BankPage() {
         <TwoColumnGrid>
           <Panel title={t(T.variance)}>
             <KeyValuePair
-              label="COD · CR-02"
-              value={<bdi dir="ltr">{formatAFN(150, lang)}</bdi>}
+              label={t(T.variance)}
+              value={<bdi dir="ltr">{formatAFN(0, lang)}</bdi>}
             />
-            <KeyValuePair label={t(T.user)} value="FIN-03" />
+            <KeyValuePair label={t(T.user)} value="—" />
             <div className="mt-2">
               {state.ticketResolved ? (
                 <StatusTag tone="green">{t(T.reviewed)}</StatusTag>
-              ) : (
-                <Button
-                  onClick={() => {
-                    setError(null);
-                    setModal({ type: "ticket" });
-                  }}
-                >
-                  {t(T.review)}
-                </Button>
-              )}
+              ) : null}
             </div>
           </Panel>
 
           <Panel title="HesabPay · Webhooks">
-            <KeyValuePair
-              label="HP-2921"
-              value={<StatusTag tone="green">{t(T.passed)}</StatusTag>}
-            />
-            <KeyValuePair
-              label="HP-2922"
-              value={
-                <StatusTag tone="red">{`401 · ${t(T.blocked)}`}</StatusTag>
-              }
-            />
-            <KeyValuePair
-              label="HP-2921 · Retry"
-              value="Duplicate · 0 AFN"
-            />
+            <EmptyState message={t(T.noResults)} />
           </Panel>
         </TwoColumnGrid>
       </div>

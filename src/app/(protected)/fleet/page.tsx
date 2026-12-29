@@ -22,6 +22,7 @@ import {
   TitleLines,
 } from "@/components/ui/Panel";
 import {
+  EmptyState,
   KeyValuePair,
   NoteBanner,
   StatusTag,
@@ -74,6 +75,9 @@ export default function FleetPage() {
         left={
           <>
             <Panel title={t(T.delivery)}>
+              {state.trips.length === 0 && unassigned.length === 0 ? (
+                <EmptyState message={t(T.noResults)} />
+              ) : null}
               {state.trips.map((tr, i) => (
                 <ListItemRow
                   key={tr.ref}
@@ -155,9 +159,13 @@ export default function FleetPage() {
         }
         right={
           <Panel title={t(T.couriers)}>
-            {state.roster.map((name, i) => (
-              <KeyValuePair key={i} label={name} value={`CR-0${i + 1}`} />
-            ))}
+            {state.roster.length > 0 ? (
+              state.roster.map((name, i) => (
+                <KeyValuePair key={i} label={name} value={`CR-0${i + 1}`} />
+              ))
+            ) : (
+              <EmptyState message={t(T.noResults)} />
+            )}
             <div className="mt-3">
               <Button variant="soft" onClick={() => setCourierOpen(true)}>
                 <Plus size={18} />

@@ -12,11 +12,18 @@ import {
   Panel,
   TwoColumnGrid,
 } from "@/components/ui/Panel";
-import { KeyValuePair, NoteBanner } from "@/components/ui/StatusTag";
+import {
+  EmptyState,
+  KeyValuePair,
+  NoteBanner,
+} from "@/components/ui/StatusTag";
 
 export default function FxPage() {
   const { lang, t, state, toggleFxFallback } = useAdmin();
-  const raw = state.fxFallback ? Math.min(...FX_CACHE_RATES) : 64.72;
+  const raw =
+    state.fxFallback && FX_CACHE_RATES.length > 0
+      ? Math.min(...FX_CACHE_RATES)
+      : 0;
 
   return (
     <div>
@@ -36,9 +43,9 @@ export default function FxPage() {
         <Panel title="AFN / USD">
           <KeyValuePair
             label={t("منبع|سرچینه|Source")}
-            value={state.fxFallback ? "LOWEST_CACHED_FALLBACK" : "LIVE · DEMO"}
+            value={state.fxFallback ? "LOWEST_CACHED_FALLBACK" : "—"}
           />
-          <KeyValuePair label={t(T.time)} value="10:42 AFT" />
+          <KeyValuePair label={t(T.time)} value="—" />
           <KeyValuePair label={t("خام|خام|Raw")} value={raw} />
           <KeyValuePair
             label={t("گرد شده|ګرد|Floor")}
@@ -46,24 +53,26 @@ export default function FxPage() {
           />
           <KeyValuePair
             label={t(T.commission)}
-            value={<bdi dir="ltr">{formatAFN(0.5, lang)}</bdi>}
+            value={<bdi dir="ltr">{formatAFN(0, lang)}</bdi>}
           />
           <KeyValuePair
             label={t("نرخ مؤثر|اغېزمن نرخ|Effective")}
-            value={
-              <bdi dir="ltr">{formatAFN(Math.floor(raw) - 0.5, lang)}</bdi>
-            }
+            value={<bdi dir="ltr">{formatAFN(0, lang)}</bdi>}
           />
         </Panel>
 
         <Panel title={t(T.history)}>
-          {FX_CACHE_RATES.map((rate, i) => (
-            <KeyValuePair
-              key={i}
-              label={`10:${String(10 + i * 8)}`}
-              value={<bdi dir="ltr">{formatAFN(rate, lang)}</bdi>}
-            />
-          ))}
+          {FX_CACHE_RATES.length > 0 ? (
+            FX_CACHE_RATES.map((rate, i) => (
+              <KeyValuePair
+                key={i}
+                label={`#${i + 1}`}
+                value={<bdi dir="ltr">{formatAFN(rate, lang)}</bdi>}
+              />
+            ))
+          ) : (
+            <EmptyState message={t(T.noResults)} />
+          )}
           <div className="mt-2">
             <NoteBanner tone="blue">
               {t(

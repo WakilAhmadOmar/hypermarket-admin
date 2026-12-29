@@ -66,7 +66,7 @@ export default function TreasuryPage() {
           icon={<Vault size={21} />}
           title={t(T.cashVault)}
           value={<bdi dir="ltr">{formatAFN(state.funds, lang)}</bdi>}
-          sub="Min 600,000"
+          sub={formatAFN(0, lang)}
           tone="amber"
           sparkIndex={0}
           onClick={() => router.push("/cash")}
